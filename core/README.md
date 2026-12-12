@@ -290,6 +290,13 @@ interface TranslationRequest {
   /** Use shortened forms when translation is longer than source text */
   useShortening?: boolean;
 
+  /**
+   * Review each translated string against its source and fix critical and major errors.
+   * Enabled by default; adds processing time but no charge. Available on Standard and higher
+   * plans, ignored on lower plans.
+   */
+  useLlmJudge?: boolean;
+
   /** Generate plural forms for i18next */
   generatePluralForms?: boolean;
 

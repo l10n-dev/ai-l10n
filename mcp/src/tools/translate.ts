@@ -51,6 +51,12 @@ const TranslateInputSchema = z
       .boolean()
       .optional()
       .describe("Allow shorter translations where appropriate. Default false."),
+    useLlmJudge: z
+      .boolean()
+      .optional()
+      .describe(
+        "Review each translation with an LLM judge and fix critical and major errors (meaning, omissions, terminology, grammar, placeholders, and locale conventions). Default true; adds time but no charge. Available on Standard and higher plans; ignored on lower plans.",
+      ),
     translateMetadata: z
       .boolean()
       .optional()
@@ -179,6 +185,7 @@ POST-TRANSLATION CHECKS — perform all of these AFTER calling translate:
             instruction: args.instruction,
             generatePluralForms: args.generatePluralForms,
             useShortening: args.useShortening,
+            useLlmJudge: args.useLlmJudge,
             translateMetadata: args.translateMetadata,
             languageCodeRegex: args.languageCodeRegex,
             replace: args.replace,

@@ -33,6 +33,7 @@ When an AI agent needs to translate your app, the naive approach is to paste fil
 - **Persistent glossary** — generate a glossary from your content, save it, and have it applied automatically across every subsequent file and chunk for consistent terminology
 - **Linguistic instructions** — save style/tone rules per language pair (e.g. "Use formal tone")
 - **Incremental translation** — hash-based change detection skips strings already translated, saving quota and protecting existing translations
+- **LLM translation review** — by default, a second AI model checks each translated string against its source and fixes critical and major errors; adds processing time but no charge, available on Standard and higher plans
 - **Proactive quality control** — checks instructions and glossary for each language pair before translating, not after
 
 Connect Claude Desktop, Cursor, Windsurf, GitHub Copilot, OpenAI Codex, or any MCP-compatible agent directly to l10n.dev's translation engine.
@@ -162,7 +163,7 @@ For a shared project setup, Claude Code can also store MCP servers in a `.mcp.js
 ### Translation
 | Tool | Description |
 |------|-------------|
-| `l10n_translate_file` | Translate an i18n source file to one or more target languages |
+| `l10n_translate_file` | Translate an i18n source file to one or more target languages. `useLlmJudge` defaults to `true`; set it to `false` to disable the review step. Available on Standard and higher plans; ignored on lower plans. |
 | `l10n_detect_project_structure` | Scan a source file to detect structure type, source language, target languages, and target file paths |
 
 Both tools detect language codes in language-code folders (`locales/en/common.json`,
@@ -243,7 +244,7 @@ Writes `ai-l10n.config.json` and `.github/workflows/translate.yml` (or updates `
 7. User says: *"Yes"*
 8. Detect that `es.json` and `fr.json` already exist — ask: *"Target files already exist — enable incremental mode to skip unchanged strings and save quota?"*
 9. User says: *"Yes"*
-10. Call `l10n_translate_file` with `sourceFile`, `targetLanguages: ["es", "fr"]`, `instruction`, `generateGlossary: true`, `translateOnlyNewStrings: true`
+10. Call `l10n_translate_file` with `sourceFile`, `targetLanguages: ["es", "fr"]`, `instruction`, `generateGlossary: true`, `translateOnlyNewStrings: true` (LLM review is enabled by default)
 11. Report results
 
 ---

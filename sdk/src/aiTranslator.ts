@@ -52,6 +52,13 @@ export interface TranslationConfig {
   useContractions?: boolean;
 
   /**
+   * Review each translated string against its source and fix critical and major errors.
+   * Enabled by default; adds processing time but no charge. Available on Standard and higher
+   * plans, ignored on lower plans.
+   */
+  useLlmJudge?: boolean;
+
+  /**
    * Translate metadata along with UI strings (default: false)
    * For example, in Flutter ARB files, metadata entries like `@key` contain descriptions
    * that can also be translated. Disabling this option ensures that metadata remains
@@ -267,6 +274,7 @@ export class AiTranslator {
       // Prepare configuration
       const useContractions = config.useContractions ?? true;
       const useShortening = config.useShortening ?? false;
+      const useLlmJudge = config.useLlmJudge ?? true;
       const generatePluralForms = config.generatePluralForms ?? false;
       const translateMetadata = config.translateMetadata ?? false;
       const saveFilteredStrings = config.saveFilteredStrings ?? true;
@@ -281,6 +289,7 @@ export class AiTranslator {
         this.logger.logInfo(`Configuration:
   - Use contractions: ${useContractions}
   - Use shortening: ${useShortening}
+  - Use LLM judge: ${useLlmJudge}
   - Generate plural forms: ${generatePluralForms}
   - Translate metadata: ${translateMetadata}
   - Save filtered strings: ${saveFilteredStrings}
@@ -320,6 +329,7 @@ export class AiTranslator {
               translateOnlyNewStrings,
               useContractions,
               useShortening,
+              useLlmJudge,
               generatePluralForms,
               translateMetadata,
               saveFilteredStrings,
@@ -415,6 +425,7 @@ export class AiTranslator {
     translateOnlyNewStrings: boolean,
     useContractions: boolean,
     useShortening: boolean,
+    useLlmJudge: boolean,
     generatePluralForms: boolean,
     translateMetadata: boolean,
     saveFilteredStrings: boolean,
@@ -454,6 +465,7 @@ export class AiTranslator {
       sourceLanguageCode: sourceLanguageCode ?? null,
       useContractions,
       useShortening,
+      useLlmJudge,
       generatePluralForms,
       translateMetadata,
       client: client ?? "ai-l10n-sdk-npmjs",

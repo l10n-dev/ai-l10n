@@ -494,6 +494,7 @@ suite("AiTranslator Test Suite", () => {
         targetLanguages: ["es"],
         useContractions: false,
         useShortening: true,
+        useLlmJudge: false,
         generatePluralForms: true,
       };
 
@@ -502,6 +503,7 @@ suite("AiTranslator Test Suite", () => {
       const callArgs = translationServiceStub.translate.firstCall.args[0];
       assert.strictEqual(callArgs.useContractions, false);
       assert.strictEqual(callArgs.useShortening, true);
+      assert.strictEqual(callArgs.useLlmJudge, false);
       assert.strictEqual(callArgs.generatePluralForms, true);
     });
 
@@ -1044,6 +1046,7 @@ suite("AiTranslator Test Suite", () => {
       const callArgs = translationServiceStub.translate.firstCall.args[0];
       assert.strictEqual(callArgs.useContractions, true); // default true
       assert.strictEqual(callArgs.useShortening, false); // default false
+      assert.strictEqual(callArgs.useLlmJudge, true); // default true
       assert.strictEqual(callArgs.generatePluralForms, false); // default false
       assert.strictEqual(callArgs.translateMetadata, false); // default false
       assert.strictEqual(callArgs.translateOnlyNewStrings, false); // default false

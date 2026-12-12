@@ -53,6 +53,10 @@ program
   .option("--shorten", "Use shortening in translations", false)
   .option("--no-contractions", "Don't use contractions in translations")
   .option(
+    "--no-llm-judge",
+    "Disable default-on LLM review that fixes critical and major translation errors",
+  )
+  .option(
     "--translate-metadata",
     "Translate metadata (e.g., descriptions in ARB files)",
     false,
@@ -95,6 +99,7 @@ program
       generatePluralForms: options.plural,
       useShortening: options.shorten,
       useContractions: options.contractions,
+      useLlmJudge: options.llmJudge,
       translateMetadata: options.translateMetadata,
       saveFilteredStrings: options.saveFiltered,
       translateOnlyNewStrings: options.update,
