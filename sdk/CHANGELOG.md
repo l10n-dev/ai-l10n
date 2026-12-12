@@ -5,6 +5,16 @@ All notable changes to the SDK package will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.13.0] - 2026-12-12
+
+### Added
+- Added `useLlmJudge` to `TranslationConfig`, enabled by default, to review each translation
+  with an LLM judge and fix critical and major errors. The review adds processing time but is
+  not charged; it is available on Standard and higher plans and ignored on lower plans.
+
+### Changed
+- Requires `ai-l10n-core` ^1.13.0.
+
 ## [1.12.2] - 2026-11-11
 
 ### Changed

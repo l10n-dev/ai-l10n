@@ -86,6 +86,7 @@ const config: TranslationConfig = {
   generatePluralForms: true,
   useShortening: false,
   useContractions: true,
+  useLlmJudge: true, // Review translations for critical and major errors (default: true)
   translateMetadata: false, // Keeps metadata unchanged (default)
   saveFilteredStrings: true,
   translateOnlyNewStrings: false,
@@ -336,6 +337,13 @@ interface TranslationConfig {
    * Use contractions in translations (default: true)
    */
   useContractions?: boolean;
+
+  /**
+   * Review each translated string against its source and fix critical and major errors.
+   * Enabled by default; adds processing time but no charge. Available on Standard and higher
+   * plans, ignored on lower plans.
+   */
+  useLlmJudge?: boolean;
 
   /**
    * Translate metadata along with UI strings (default: false)

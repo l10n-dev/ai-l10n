@@ -5,6 +5,13 @@ All notable changes to the core package will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.13.0] - 2026-12-12
+
+### Added
+- Added the optional `useLlmJudge` property to `TranslationRequest` to control LLM review
+  during translation. It is enabled by default, is available on Standard and higher plans,
+  and is ignored on lower plans.
+
 ## [1.12.2] - 2026-11-11
 
 ### Changed

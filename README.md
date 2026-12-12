@@ -31,6 +31,7 @@ npx ai-l10n translate ./locales/en.json --update
 - 🔒 **Type-safe JSON** — numbers stay numbers, booleans stay booleans, null stays null
 - 📚 **Glossary & terminology** — lock brand, legal, and product terms so the AI can't pick a synonym
 - ✍️ **Linguistic instructions** — set tone and style once, e.g. `--instruction "Use formal tone"`
+- 🧑‍⚖️ **LLM quality review** — a second AI checks each translation against its source and fixes critical and major errors; enabled by default, adds processing time but no charge on Standard and higher plans
 
 **Built for automation**
 
@@ -115,6 +116,7 @@ npx ai-l10n translate ./locales/en.json \
   --plural \                    # Generate plural forms (adds suffixes, e.g., for i18next)
   --shorten \                   # Use shortening
   --no-contractions \           # Don't use contractions (e.g., "don't" vs "do not")
+  --no-llm-judge \              # Disable the default LLM translation review
   --update \                    # Update existing files (translates only new and changed strings)
   --replace \                   # Replace existing files (rewrites file with new translations, overwise it adds a copy number e.g., `es (1).json`)
   --glossary \                  # Generate and save glossary for future translations
@@ -393,6 +395,7 @@ to find files of other languages and to build target file names.
 | `generatePluralForms` | `boolean` | `false` | Generate plural forms with suffixes (e.g., for i18next). Don't use for strict source-to-target mapping |
 | `useShortening` | `boolean` | `false` | Use shortening in translations |
 | `useContractions` | `boolean` | `true` | Use contractions in translations (using contractions makes the translation less formal) |
+| `useLlmJudge` | `boolean` | `true` | Review each translation with a second AI model and fix critical/major errors (meaning, omissions, terminology, grammar, placeholders, and locale conventions). Adds processing time but is not charged. Available on Standard and higher plans; ignored on lower plans. CLI: `--no-llm-judge` to disable |
 | `translateMetadata` | `boolean` | `false` | Translate metadata along with UI strings. For example, in Flutter ARB files, metadata entries like @key contain descriptions that can also be translated. Disabling this option ensures that metadata remains unchanged in the target files |
 | `saveFilteredStrings` | `boolean` | `true` | Save filtered strings (i18n JSON format with source strings excluded due to content policy violations) to a separate `.filtered` file |
 | `translateOnlyNewStrings` | `boolean` | `false` | Update existing files with only new/changed translations. When `true`, we store hashes of source strings (without text itself), so the system can detect which strings are new vs. old based on the presence of their hashes. |

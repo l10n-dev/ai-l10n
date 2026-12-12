@@ -184,11 +184,13 @@ suite("L10nTranslationService Test Suite", () => {
       const targetLanguage = "es";
       const useContractions = false;
       const useShortening = true;
+      const useLlmJudge = false;
       const request = {
         sourceStrings: JSON.stringify(sourceStrings),
         targetLanguageCode: targetLanguage,
         useContractions,
         useShortening,
+        useLlmJudge,
         client: "test",
         schema: null,
       };
@@ -237,6 +239,7 @@ suite("L10nTranslationService Test Suite", () => {
       assert.strictEqual(requestBody.targetLanguageCode, targetLanguage);
       assert.strictEqual(requestBody.useContractions, false);
       assert.strictEqual(requestBody.useShortening, true);
+      assert.strictEqual(requestBody.useLlmJudge, false);
       assert.strictEqual(requestBody.client, "test");
       assert.strictEqual(requestBody.schema, null);
     });

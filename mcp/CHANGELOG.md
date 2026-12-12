@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.3.0] - 2026-12-12
+
+### Added
+- `l10n_translate_file` accepts `useLlmJudge` to enable or disable the default-on translation
+  review step. It fixes critical and major errors, adds processing time but no charge, and is
+  available on Standard and higher plans (ignored on lower plans).
+
+### Changed
+- Updated SDK dependency to `ai-l10n-sdk` ^1.13.0.
+
 ## [1.2.2] - 2026-11-11
 
 ### Changed
